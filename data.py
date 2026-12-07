@@ -3,10 +3,6 @@ import pandas as pd
 from datetime import datetime, timedelta
 
 def generate_home_measurements(patient_id, profile_type, days=7):
-    """
-    Génère les mesures à domicile sur un nombre de jours personnalisable 
-    (2 sessions par jour : AM et PM, 2 mesures par session espacées d'environ 1 minute).
-    """
     data = []
     # On fixe la date de début en reculant du nombre de jours choisis
     start_date = datetime.now().replace(hour=8, minute=0, second=0, microsecond=0) - timedelta(days=days)
@@ -56,9 +52,6 @@ def generate_home_measurements(patient_id, profile_type, days=7):
     return pd.DataFrame(data)
 
 def generate_mapa_data(patient_id, profile_type):
-    """
-    Génère une MAPA de 24h (une mesure toutes les 30 minutes avec baisse nocturne)[cite: 6].
-    """
     data = []
     start_time = datetime.now().replace(hour=6, minute=0, second=0, microsecond=0) - timedelta(days=1)
     
